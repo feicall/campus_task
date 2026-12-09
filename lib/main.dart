@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'pages/dashboard_page.dart';
+
+import 'pages/hub_page.dart';
 import 'theme/app_theme.dart';
 
 void main() => runApp(const CampusTaskApp());
@@ -13,7 +14,7 @@ class CampusTaskApp extends StatelessWidget {
       title: 'CampusTask',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      home: const DashboardPage(),
+      home: const HubPage(),
     );
   }
 }

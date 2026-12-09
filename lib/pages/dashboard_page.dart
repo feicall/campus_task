@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../data/fake_tasks.dart';
 import '../models/task.dart';
 import '../theme/app_theme.dart';
@@ -94,7 +95,7 @@ class _DashboardPageState extends State<DashboardPage> {
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
           const _PageTitle(),
-          EmptyState(onReload: _reload),
+          EmptyState(onAction: _reload),
         ],
       );
     }

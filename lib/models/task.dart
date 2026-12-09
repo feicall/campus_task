@@ -3,11 +3,7 @@ class Task {
   final String title;
   final bool done;
 
-  const Task({
-    required this.id,
-    required this.title,
-    this.done = false,
-  });
+  const Task({required this.id, required this.title, this.done = false});
 
   // Ne modifie pas l'ancien objet : en crée un nouveau.
   Task toggle() => Task(id: id, title: title, done: !done);

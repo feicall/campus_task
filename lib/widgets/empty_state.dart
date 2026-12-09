@@ -1,9 +1,22 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../theme/app_theme.dart';
 
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.onReload});
-  final VoidCallback onReload;
+  const EmptyState({
+    super.key,
+    required this.onAction,
+    this.message =
+        'Ta liste est vide. Quand tu pourras ajouter des tâches, '
+        'elles apparaîtront ici.',
+    this.actionLabel = 'Recharger les exemples',
+    this.actionIcon = Icons.refresh,
+  });
+
+  final VoidCallback onAction;
+  final String message;
+  final String actionLabel;
+  final IconData actionIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -32,17 +45,12 @@ class EmptyState extends StatelessWidget {
             style: AppText.heading,
           ),
           const SizedBox(height: AppSpacing.sm),
-          const Text(
-            'Ta liste est vide. Quand tu pourras ajouter des tâches, '
-            'elles apparaîtront ici.',
-            textAlign: TextAlign.center,
-            style: AppText.body,
-          ),
+          Text(message, textAlign: TextAlign.center, style: AppText.body),
           const SizedBox(height: AppSpacing.lg),
           FilledButton.icon(
-            onPressed: onReload,
-            icon: const Icon(Icons.refresh),
-            label: const Text('Recharger les exemples'),
+            onPressed: onAction,
+            icon: Icon(actionIcon),
+            label: Text(actionLabel),
           ),
         ],
       ),
