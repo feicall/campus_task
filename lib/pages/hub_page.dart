@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
-import 'add_task_page.dart';
+import 'task_list_page.dart';
 import 'dashboard_page.dart';
 import 'tp2_page.dart';
 
@@ -41,7 +41,7 @@ class HubPage extends StatelessWidget {
                 _TpTile(
                   title: 'TP4 · Saisie et navigation',
                   subtitle: 'Formulaire, validation, ajout d’une tâche',
-                  page: AddTaskPage(),
+                  page: TaskListPage(),
                 ),
               ],
             ),
