@@ -24,3 +24,7 @@
 - `lib/services/` : accès technique (SQLite). `lib/repositories/` : `TaskRepository` (interface) et ses implémentations. Le ViewModel ne connaît que le Repository.
 - `sqflite` ne fonctionne pas sur Chrome : toute erreur d'ouverture de base doit être gérée et affichée, jamais un plantage.
 - Identifiants de tâches : jamais de compteur en mémoire pour les données persistées.
+## Réseau (à partir du TP7)
+- Paquet `http` (`flutter pub add http`). Jamais d'appel réseau dans `build()` : toujours depuis un ViewModel (`load()`).
+- Toujours : délai maximal (timeout), contrôle du code HTTP avant de décoder, messages d'erreur compréhensibles en français, bouton « Réessayer ».
+- Aucun secret, clé d'API ni jeton dans le code ni dans le dépôt Git.
