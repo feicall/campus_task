@@ -55,7 +55,12 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('CampusTask', style: AppText.heading),
+        title: const Text(
+          'CampusTask',
+          style: AppText.heading,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         centerTitle: false,
         backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,

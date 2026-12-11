@@ -5,6 +5,7 @@ import '../services/database_service.dart';
 import '../services/resource_service.dart';
 import '../theme/app_theme.dart';
 import '../views/resources_view.dart';
+import '../views/robustness_lab_view.dart';
 import '../views/task_list_view.dart';
 import 'task_list_page.dart';
 import 'dashboard_page.dart';
@@ -17,7 +18,12 @@ class HubPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('CampusTask', style: AppText.heading),
+        title: const Text(
+          'CampusTask',
+          style: AppText.heading,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         centerTitle: false,
         backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,
@@ -68,6 +74,11 @@ class HubPage extends StatelessWidget {
                   title: 'TP7 · Ressources distantes',
                   subtitle: 'HTTP, JSON et validation des données',
                   page: ResourcesView(service: HttpResourceService()),
+                ),
+                _TpTile(
+                  title: 'TP8 · Robustesse et diagnostic',
+                  subtitle: 'Texte agrandi, contraste et performance',
+                  page: RobustnessLabView(),
                 ),
               ],
             ),

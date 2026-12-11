@@ -95,7 +95,12 @@ class _TaskListViewState extends State<TaskListView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.title, style: AppText.heading),
+        title: Text(
+          widget.title,
+          style: AppText.heading,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         centerTitle: false,
         backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,

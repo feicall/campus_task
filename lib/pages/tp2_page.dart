@@ -44,7 +44,12 @@ class _Tp2PageState extends State<Tp2Page> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('TP2 · Modèle Task', style: AppText.heading),
+        title: const Text(
+          'TP2 · Modèle Task',
+          style: AppText.heading,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         centerTitle: false,
         backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,
@@ -163,7 +168,7 @@ class _ChipTaskCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    _StatusChip(done: done),
+                    Flexible(child: _StatusChip(done: done)),
                   ],
                 ),
               ),

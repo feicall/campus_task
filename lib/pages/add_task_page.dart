@@ -18,14 +18,19 @@ class _AddTaskPageState extends State<AddTaskPage> {
     // validate() avant save(), puis on retourne le titre.
     if (!formKey.currentState!.validate()) return;
     formKey.currentState!.save();
-    Navigator.of(context).pop(title);
+    Navigator.of(context).pop(title.replaceAll(RegExp(r'\s+'), ' ').trim());
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Nouvelle tâche', style: AppText.heading),
+        title: const Text(
+          'Nouvelle tâche',
+          style: AppText.heading,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         centerTitle: false,
         backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,
@@ -52,11 +57,16 @@ class _AddTaskPageState extends State<AddTaskPage> {
                         hintText: 'Ex. : Réviser le chapitre 3',
                         border: OutlineInputBorder(),
                       ),
-                      validator: (value) =>
-                          value == null || value.trim().isEmpty
-                          ? 'Titre obligatoire'
-                          : null,
-                      onSaved: (value) => title = value!.trim(),
+                      validator: (value) {
+                        final clean = value?.trim() ?? '';
+                        if (clean.isEmpty) return 'Titre obligatoire';
+                        if (clean.length < 3) {
+                          return 'Titre trop court (3 caractères minimum)';
+                        }
+                        return null;
+                      },
+                      onSaved: (value) =>
+                          title = value!.replaceAll(RegExp(r'\s+'), ' ').trim(),
                       onFieldSubmitted: (_) => _submit(),
                     ),
                     const SizedBox(height: AppSpacing.lg),

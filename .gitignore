@@ -32,6 +32,9 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+local.properties
+key.properties
+*.jks
 
 # Symbolication related
 app.*.symbols

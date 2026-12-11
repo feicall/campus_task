@@ -67,7 +67,12 @@ class _ResourcesViewState extends State<ResourcesView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('TP7 · Ressources distantes', style: AppText.heading),
+        title: const Text(
+          'TP7 · Ressources distantes',
+          style: AppText.heading,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         centerTitle: false,
         backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,

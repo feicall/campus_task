@@ -75,7 +75,12 @@ class _TaskListPageState extends State<TaskListPage> {
     final loading = _tasks == null;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('TP4 · Saisie et navigation', style: AppText.heading),
+        title: const Text(
+          'TP4 · Saisie et navigation',
+          style: AppText.heading,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         centerTitle: false,
         backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,
