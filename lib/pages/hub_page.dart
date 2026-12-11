@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../repositories/task_repository.dart';
+import '../services/database_service.dart';
 import '../theme/app_theme.dart';
+import '../views/task_list_view.dart';
 import 'task_list_page.dart';
 import 'dashboard_page.dart';
 import 'tp2_page.dart';
@@ -23,25 +26,41 @@ class HubPage extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: 560),
             child: ListView(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              children: const [
-                Padding(
+              children: [
+                const Padding(
                   padding: EdgeInsets.only(bottom: AppSpacing.lg),
                   child: Text('Mes travaux\npratiques', style: AppText.display),
                 ),
-                _TpTile(
+                const _TpTile(
                   title: 'TP2 · Modèle Task',
                   subtitle: 'Classe Task, toggle(), Future.delayed',
                   page: Tp2Page(),
                 ),
-                _TpTile(
+                const _TpTile(
                   title: 'TP3 · Écran de liste',
                   subtitle: 'AppBar, ListView.builder, état vide',
                   page: DashboardPage(),
                 ),
-                _TpTile(
+                const _TpTile(
                   title: 'TP4 · Saisie et navigation',
                   subtitle: 'Formulaire, validation, ajout d’une tâche',
                   page: TaskListPage(),
+                ),
+                _TpTile(
+                  title: 'TP5 · MVVM et ViewModel',
+                  subtitle: 'Séparation de l’état et de l’interface',
+                  page: TaskListView(
+                    title: 'TP5 · MVVM et ViewModel',
+                    repository: InMemoryTaskRepository(),
+                  ),
+                ),
+                _TpTile(
+                  title: 'TP6 · Persistance SQLite',
+                  subtitle: 'Repository, Service et base campus.db',
+                  page: TaskListView(
+                    title: 'TP6 · Persistance SQLite',
+                    repository: SqliteTaskRepository(DatabaseService.instance),
+                  ),
                 ),
               ],
             ),
