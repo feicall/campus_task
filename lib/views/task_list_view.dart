@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/task.dart';
 import '../pages/add_task_page.dart';
 import '../repositories/task_repository.dart';
 
@@ -55,6 +56,12 @@ class _TaskListViewState extends State<TaskListView> {
         content: Text(_viewModel.errorMessage ?? 'La modification a échoué.'),
       ),
     );
+  }
+
+  Future<void> _restoreTask(Task task) async {
+    final restored = await _viewModel.restore(task);
+    if (!mounted || restored) return;
+    _showError();
   }
 
   Future<void> _confirmClear() async {
@@ -220,6 +227,10 @@ class _TaskListViewState extends State<TaskListView> {
                 header: true,
                 child: const Text('Mes tâches', style: AppText.heading),
               ),
+              const Text(
+                'Glisse une tâche vers la gauche pour la supprimer',
+                style: AppText.body,
+              ),
               const SizedBox(height: AppSpacing.md),
             ],
           );
@@ -227,14 +238,60 @@ class _TaskListViewState extends State<TaskListView> {
         final task = tasks[index - 1];
         return Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-          child: TaskCard(
+          child: Dismissible(
             key: ValueKey(task.id),
-            task: task,
-            onToggle: () async {
-              final toggled = await _viewModel.toggle(task.id);
-              if (!mounted || toggled) return;
-              _showError();
+            direction: DismissDirection.endToStart,
+            background: const SizedBox.shrink(),
+            secondaryBackground: Container(
+              alignment: Alignment.centerRight,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+              decoration: BoxDecoration(
+                color: AppColors.doneBg,
+                borderRadius: BorderRadius.circular(AppRadius.card),
+              ),
+              child: const Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Icon(Icons.delete_outline, color: AppColors.primary),
+                  SizedBox(width: AppSpacing.sm),
+                  Text('Supprimer', style: AppText.label),
+                ],
+              ),
+            ),
+            onDismissed: (_) async {
+              final messenger = ScaffoldMessenger.of(context);
+              final removed = await _viewModel.remove(task.id);
+              if (!mounted) return;
+              if (!removed) {
+                messenger.showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      _viewModel.errorMessage ??
+                          'Impossible de supprimer la tâche.',
+                    ),
+                  ),
+                );
+                return;
+              }
+              messenger.showSnackBar(
+                SnackBar(
+                  content: const Text('Tâche supprimée'),
+                  action: SnackBarAction(
+                    label: 'Annuler',
+                    onPressed: () => _restoreTask(task),
+                  ),
+                ),
+              );
             },
+            child: TaskCard(
+              key: ValueKey(task.id),
+              task: task,
+              onToggle: () async {
+                final toggled = await _viewModel.toggle(task.id);
+                if (!mounted || toggled) return;
+                _showError();
+              },
+            ),
           ),
         );
       },

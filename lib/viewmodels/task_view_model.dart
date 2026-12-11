@@ -122,6 +122,38 @@ class TaskViewModel extends ChangeNotifier {
     }
   }
 
+  Future<bool> remove(String id) async {
+    if (!_tasks.any((task) => task.id == id)) return false;
+
+    try {
+      await repository.remove(id);
+      _tasks = _tasks.where((task) => task.id != id).toList();
+      _errorMessage = null;
+      notifyListeners();
+      return true;
+    } catch (_) {
+      _errorMessage =
+          'Impossible de supprimer la tâche. Vérifie la base de données.';
+      notifyListeners();
+      return false;
+    }
+  }
+
+  Future<bool> restore(Task task) async {
+    try {
+      await repository.add(task);
+      _tasks = <Task>[..._tasks, task];
+      _errorMessage = null;
+      notifyListeners();
+      return true;
+    } catch (_) {
+      _errorMessage =
+          'Impossible de restaurer la tâche. Vérifie la base de données.';
+      notifyListeners();
+      return false;
+    }
+  }
+
   void setFilter(TaskFilter filter) {
     if (_filter == filter) return;
     _filter = filter;
