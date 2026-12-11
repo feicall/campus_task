@@ -6,6 +6,8 @@ class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
     required this.onAction,
+    this.title = 'Aucune tâche pour le moment',
+    this.icon = Icons.task_alt,
     this.message =
         'Ta liste est vide. Quand tu pourras ajouter des tâches, '
         'elles apparaîtront ici.',
@@ -17,6 +19,8 @@ class EmptyState extends StatelessWidget {
   final String message;
   final String actionLabel;
   final IconData actionIcon;
+  final String title;
+  final IconData icon;
 
   @override
   Widget build(BuildContext context) {
@@ -32,18 +36,10 @@ class EmptyState extends StatelessWidget {
               color: AppColors.doneBg,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
-              Icons.task_alt,
-              size: 48,
-              color: AppColors.primary,
-            ),
+            child: Icon(icon, size: 48, color: AppColors.primary),
           ),
           const SizedBox(height: AppSpacing.lg),
-          const Text(
-            'Aucune tâche pour le moment',
-            textAlign: TextAlign.center,
-            style: AppText.heading,
-          ),
+          Text(title, textAlign: TextAlign.center, style: AppText.heading),
           const SizedBox(height: AppSpacing.sm),
           Text(message, textAlign: TextAlign.center, style: AppText.body),
           const SizedBox(height: AppSpacing.lg),

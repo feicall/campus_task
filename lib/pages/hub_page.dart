@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../repositories/task_repository.dart';
 import '../services/database_service.dart';
+import '../services/resource_service.dart';
 import '../theme/app_theme.dart';
+import '../views/resources_view.dart';
 import '../views/task_list_view.dart';
 import 'task_list_page.dart';
 import 'dashboard_page.dart';
@@ -61,6 +63,11 @@ class HubPage extends StatelessWidget {
                     title: 'TP6 · Persistance SQLite',
                     repository: SqliteTaskRepository(DatabaseService.instance),
                   ),
+                ),
+                _TpTile(
+                  title: 'TP7 · Ressources distantes',
+                  subtitle: 'HTTP, JSON et validation des données',
+                  page: ResourcesView(service: HttpResourceService()),
                 ),
               ],
             ),
