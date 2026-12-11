@@ -20,3 +20,7 @@
 - Style : suivre les exemples du cours (ListView.builder, ListTile, ValueKey, ListenableBuilder...), puis améliorer le design avec les tokens du thème.
 - Accessibilité : états dits par texte + icône (pas la couleur seule), cibles tactiles ≥ 48, `tooltip` sur les IconButton.
 - À la fin de chaque tâche : lancer `dart format .` et `flutter analyze` (zéro message), puis résumer en 5 lignes les fichiers touchés et le rôle de chaque fonction.
+## Couches (à partir du TP6)
+- `lib/services/` : accès technique (SQLite). `lib/repositories/` : `TaskRepository` (interface) et ses implémentations. Le ViewModel ne connaît que le Repository.
+- `sqflite` ne fonctionne pas sur Chrome : toute erreur d'ouverture de base doit être gérée et affichée, jamais un plantage.
+- Identifiants de tâches : jamais de compteur en mémoire pour les données persistées.
