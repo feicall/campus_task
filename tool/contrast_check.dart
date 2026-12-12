@@ -7,6 +7,7 @@ void main() {
   final couples = <String, (int, int)>{
     'ink / background': (0xFF14201C, 0xFFF6F4EE),
     'ink / surface': (0xFF14201C, 0xFFFFFFFF),
+    'ink / accent': (0xFF14201C, 0xFFF2A93B),
     'muted / background': (0xFF55655E, 0xFFF6F4EE),
     'muted / surface': (0xFF55655E, 0xFFFFFFFF),
     'muted / doneBg': (0xFF55655E, 0xFFE3F1EC),

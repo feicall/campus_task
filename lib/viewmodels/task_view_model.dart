@@ -61,7 +61,7 @@ class TaskViewModel extends ChangeNotifier {
   }
 
   Future<bool> add(String title) async {
-    final cleanTitle = title.trim();
+    final cleanTitle = title.replaceAll(RegExp(r'\s+'), ' ').trim();
     if (cleanTitle.isEmpty) return false;
 
     final task = Task(

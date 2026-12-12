@@ -16,10 +16,12 @@ class TaskListView extends StatefulWidget {
     super.key,
     this.repository,
     this.title = 'TP5 · MVVM et ViewModel',
+    this.onOpenResources,
   });
 
   final TaskRepository? repository;
   final String title;
+  final VoidCallback? onOpenResources;
 
   @override
   State<TaskListView> createState() => _TaskListViewState();
@@ -105,6 +107,12 @@ class _TaskListViewState extends State<TaskListView> {
         backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,
         actions: [
+          if (widget.onOpenResources != null)
+            IconButton(
+              tooltip: 'Ressources',
+              icon: const Icon(Icons.library_books_outlined),
+              onPressed: widget.onOpenResources,
+            ),
           IconButton(
             tooltip: 'Recharger les tâches',
             icon: const Icon(Icons.refresh),
